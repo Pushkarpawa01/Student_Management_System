@@ -1,0 +1,200 @@
+/* ---------- GENERAL ---------- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+}
+
+/* ---------- LOGIN PAGE ---------- */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #021024, #052659, #5483B3);
+}
+
+.login-box {
+    width: 360px;
+    padding: 35px;
+    background: rgba(3, 18, 46, 0.9);
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+.login-box h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.login-box input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    font-size: 15px;
+}
+
+.login-box input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.login-box button {
+    width: 95%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #1e88e5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background: #42a5f5;
+    transform: scale(1.03);
+}
+
+/* ---------- DATA ENTRY PAGE ---------- */
+.entry-page {
+    background: linear-gradient(to bottom right, #021024, #052659, #1b3b6f);
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+/* Heading */
+.heading {
+    width: 85%;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(4, 26, 60, 0.95);
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.heading h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+/* BIG DARK STUDENT DETAILS BOX */
+.form-container {
+    width: 65%;
+    margin: 25px auto;
+    padding: 35px;
+    border-radius: 18px;
+    background: rgba(1, 14, 35, 0.95);
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    min-height: 250px;
+}
+
+.form-container h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #8ec5ff;
+}
+
+/* MARKS BOX */
+.marks-container {
+    width: 65%;
+    margin: 25px auto;
+    padding: 35px;
+    border-radius: 18px;
+    background: rgba(1, 14, 35, 0.95);
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    min-height: 250px;
+}
+.marks-container h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #8ec5ff;
+}
+
+/* Inputs */
+input {
+    width: 220px;
+    padding: 12px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+/* Buttons */
+button {
+    padding: 12px 22px;
+    margin: 12px 8px;
+    border: none;
+    border-radius: 8px;
+    background: #1565c0;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #42a5f5;
+    transform: scale(1.05);
+}
+
+/* ---------- TABLE PAGE ---------- */
+table {
+    width: 85%;
+    margin: 25px auto;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    
+}
+
+.table-page{
+    background: linear-gradient(to bottom right, #021024, #052659, #1b3b6f);
+    min-height: 100vh;
+    padding: 40px 0;
+}
+th {
+    background: #0d47a1;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #e3f2fd;
+}
+
+/* ---------- SHAKE ANIMATION ---------- */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.4s;
+}

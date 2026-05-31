@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup Page</title>
+    <link rel="stylesheet" href="typing.css">
+</head>
+<body class="login-body">
+
+    <div class="login-box">
+        <div style="font-size: 48px;">📝</div>
+        <h1>Create Account</h1>
+
+        <input type="text" id="newUsername" placeholder="👤 Create Username">
+        <input type="password" id="newPassword" placeholder="🔒 Create Password">
+
+        <button onclick="signup()">Sign Up</button>
+
+        <p style="margin-top: 15px;">
+            Already have account?
+            <a href="login.html" style="color: lightblue;">Login</a>
+        </p>
+    </div>
+
+    <script>
+        async function signup() {
+            let username = document.getElementById("newUsername").value;
+            let password = document.getElementById("newPassword").value;
+
+            if (username === "" || password === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            // Send data to backend
+            let response = await fetch("http://localhost:3000/signup", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password })
+            });
+
+            let result = await response.json();
+
+            if (result.success) {
+                alert("Signup Successful!");
+                window.location.href = "login.html";
+            } else {
+                alert(result.message);
+            }
+        }
+    </script>
+
+</body>
+</html>

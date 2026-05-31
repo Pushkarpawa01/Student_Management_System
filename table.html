@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Records</title>
+    <link rel="stylesheet" href="typing.css">
+</head>
+<body class="table-page">
+
+    <!-- Heading -->
+    <div class="heading" style="width: 82%; border-radius: 15px; margin-bottom: 10px;">
+        <h1>📊 Student Records</h1>
+    </div>
+
+    <!-- Search -->
+    <input type="text" id="search" placeholder="🔍  Search Student..." onkeyup="searchStudent()">
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll</th>
+                <th>Course</th>
+                <th>Total</th>
+                <th>SGPA</th>
+                <th>Grade</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentList"></tbody>
+    </table>
+
+    <button onclick="window.location.href='data-entry.html'">← Back to Entry</button>
+
+    <script>
+        // Load students when page opens
+        loadStudents();
+
+        async function loadStudents(search = "") {
+            let response = await fetch("http://localhost:3000/students?search=" + search);
+            let result   = await response.json();
+
+            let list = document.getElementById("studentList");
+            list.innerHTML = "";
+
+            if (result.students.length === 0) {
+                list.innerHTML = "<tr><td colspan='7'>No students found</td></tr>";
+                return;
+            }
+
+            result.students.forEach(student => {
+                list.innerHTML += `
+                    <tr>
+                        <td>${student.name}</td>
+                        <td>${student.roll}</td>
+                        <td>${student.course}</td>
+                        <td>${student.total}</td>
+                        <td>${student.sgpa}</td>
+                        <td>${student.grade}</td>
+                        <td>
+                            <button onclick="deleteStudent(${student.id})"
+                                style="background: #e53935; padding: 6px 12px; font-size: 13px;">
+                                🗑 Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Search by name
+        function searchStudent() {
+            let value = document.getElementById("search").value;
+            loadStudents(value);
+        }
+
+        // Delete a student
+        async function deleteStudent(id) {
+            if (!confirm("Delete this student?")) return;
+
+            let response = await fetch("http://localhost:3000/delete-student/" + id, {
+                method: "DELETE"
+            });
+
+            let result = await response.json();
+
+            if (result.success) {
+                alert("Student deleted!");
+                loadStudents();
+            }
+        }
+    </script>
+
+</body>
+</html>
